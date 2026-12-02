@@ -311,6 +311,10 @@
               <ul class="nav flex-column">
               </ul>
             </li>
+            <li class="nav-item" data-bs-level="2"><a href="#inspect-cutting-events" class="nav-link">Inspect cutting events</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
             <li class="nav-item" data-bs-level="2"><a href="#management-type-parameter-reference" class="nav-link">Management-type parameter reference</a>
               <ul class="nav flex-column">
               </ul>
@@ -393,6 +397,89 @@ scheduled wood cutting; other events, including land-cover conversion and
 treeinit, may still remove vegetation. Parameters below are activated by the
 system or feature they describe; specifying a thinning strength alone does
 not schedule a cut.</p>
+<h2 id="inspect-cutting-events">Inspect cutting events</h2>
+<p>To record individual cutting events without increasing log verbosity, enable:</p>
+<pre><code class="language-ins">file_dave_cutting_events &quot;cutting_events.out&quot;
+</code></pre>
+<p>The file contains one row per affected patch per cutting attempt, including
+scheduled thinning, continuous and target cutting, clearcuts on management
+changes, land-cover conversion, prescribed clearcut disturbance and the
+removal of existing trees during treeinit. A year with no cutting attempts
+produces no rows. Spin-up events are included only when <code>spinup_output 1</code>;
+<code>patch_output_stats</code> does not aggregate this output.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Lon</code>, <code>Lat</code>, <code>Year</code>, <code>Day</code></td>
+<td>Location, calendar year and zero-based day of the event.</td>
+</tr>
+<tr>
+<td><code>stand</code>, <code>patch</code></td>
+<td>Stand and patch IDs at the time of the event, even if the stand is subsequently deleted.</td>
+</tr>
+<tr>
+<td><code>stand_type</code>, <code>management</code></td>
+<td>Stand type and active management type.</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td><code>thinning</code> or <code>clearcut</code>.</td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td><code>management</code>, <code>landcover_change</code>, <code>prescribed_disturbance</code> or <code>tree_establishment</code>.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>applied</code> if tree carbon or density decreased; otherwise <code>skipped</code>.</td>
+</tr>
+<tr>
+<td><code>age_before</code></td>
+<td>Patch age before cutting (years).</td>
+</tr>
+<tr>
+<td><code>area_frac</code></td>
+<td>Affected area as a fraction of the gridcell, accounting for the number of replicate patches.</td>
+</tr>
+<tr>
+<td><code>cut_strength</code></td>
+<td>Requested patch-level cutting fraction (0–1), or <code>nan</code> when selection-specific cutting does not have a single reported fraction.</td>
+</tr>
+<tr>
+<td><code>dens_before</code>, <code>dens_after</code></td>
+<td>Tree density before and after cutting (trees/ha of affected area).</td>
+</tr>
+<tr>
+<td><code>c_removed</code></td>
+<td>Decrease in live tree carbon during the operation (kgC/m² of affected area).</td>
+</tr>
+<tr>
+<td><code>c_harvested</code></td>
+<td>Tree carbon exported through harvest, including additions to harvested-product pools (kgC/m² of affected area).</td>
+</tr>
+<tr>
+<td><code>to_stand_type</code></td>
+<td>Destination stand type for a land-cover transfer, or <code>NA</code> if inapplicable or pooled across destinations.</td>
+</tr>
+</tbody>
+</table>
+<p>For a partial-area land-cover conversion, the reported density and carbon
+refer to the transferred area, not the part of the donor stand which remains.
+For a cut performed on a clone, the IDs identify the new stand and its patches.
+Multiply <code>c_removed</code> or <code>c_harvested</code> by <code>area_frac</code> to obtain the event's
+gridcell-area-weighted contribution. A thinning can remove live tree carbon
+without exporting it; the removed carbon may instead enter litter.</p>
+<p><code>skipped</code> denotes a cutting operation that reached the treatment stage but
+removed no tree carbon or density, not a year in which no treatment was
+scheduled. A skipped clearcut can still reset patch age or affect grasses.
+Stochastic mortality, fire, and ordinary crop and grass harvest are not
+reported in this table.</p>
 <h2 id="management-type-parameter-reference">Management-type parameter reference</h2>
 <p>Values in the same row are related but remain separate input parameters.
 Years described as <em>calendar years</em> use the model's calendar, while intervals
