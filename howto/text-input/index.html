@@ -360,10 +360,13 @@ settings and readers; adding a <code>file</code> block does not switch those rea
 the model's names, <code>orgc</code> and <code>ph</code>, to the file's names, <code>orgC</code> and <code>pH</code>.
 <code>max_distance</code> allows matching within 0.1 degrees of the table coordinate.
 See <a href="../soil-input/">Soil Input</a> for the accompanying model settings.</p>
-<p><code>path</code> is the only mandatory option inside a <code>file</code> block. Relative paths
-start at the simulation's working directory, including when the block is in
-an imported instruction file. Absolute paths are also accepted. A later block
-with the same name replaces the <strong>whole</strong> earlier block.</p>
+<p>An enabled <code>file</code> block requires a nonempty <code>path</code>. Relative paths start at
+the simulation's working directory, including when the block is in an imported
+instruction file. Absolute paths are also accepted. A later block with the
+same name replaces the <strong>whole</strong> earlier block.</p>
+<p>To remove a file inherited from an import, add <code>file "soildata" (include 0)</code>
+after the import. This also works when the name is already absent. A later
+block with a valid <code>path</code> can add the file back.</p>
 <h2 id="parsing-options">Parsing options</h2>
 <p>Option values and file block names are case sensitive.</p>
 <table>
@@ -376,8 +379,13 @@ with the same name replaces the <strong>whole</strong> earlier block.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>include</code></td>
+<td><code>1</code></td>
+<td>Use <code>0</code> to remove this file block.</td>
+</tr>
+<tr>
 <td><code>path</code></td>
-<td>Required</td>
+<td>Required when enabled</td>
 <td>Path to the data file.</td>
 </tr>
 <tr>

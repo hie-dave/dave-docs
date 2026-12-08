@@ -399,11 +399,14 @@ slope 0
 zero degrees. It covers simulation locations within 0.1 degrees of the table
 coordinate. The reader detects the comma separator and header. Column mappings
 connect the model's names, <code>orgc</code> and <code>ph</code>, to the file's names, <code>orgC</code> and <code>pH</code>.</p>
-<p><code>path</code> is mandatory in every file block. Relative paths start at the
+<p><code>path</code> is mandatory in every enabled file block. Relative paths start at the
 simulation's working directory, including when the block is in an imported
 instruction file. Absolute paths are also accepted. A later block with the
 same name replaces the <strong>whole</strong> earlier block, so repeat all options and
 mappings you still need.</p>
+<p>If a shared instruction file supplies <code>soildata</code> and a site uses layered
+texture, add <code>file "soildata" (include 0)</code> after the import and supply both
+<code>soilclay</code> and <code>soilsand</code>.</p>
 <h2 id="uniform-texture-with-depth">Uniform texture with depth</h2>
 <p>Use <code>file "soildata"</code> for a single set of properties per location, applied
 throughout the soil profile.</p>

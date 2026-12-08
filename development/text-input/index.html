@@ -351,9 +351,11 @@ Soil configuration and supported columns are documented in
     column &quot;silt&quot; (source &quot;slt&quot;)
 )
 </code></pre>
-<p>Only <code>path</code> is mandatory. Paths may be absolute, or relative to the model's
+<p>Enabled blocks require <code>path</code>. Paths may be absolute or relative to the model's
 current working directory. A later block with the same name replaces the entire
-previous block; omitted options return to their defaults.</p>
+previous block, and omitted options return to their defaults. A block with
+<code>include 0</code> erases that name from the registry. Later declarations can add it
+back.</p>
 <table>
 <thead>
 <tr>
@@ -363,6 +365,11 @@ previous block; omitted options return to their defaults.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>include</code></td>
+<td><code>1</code></td>
+<td><code>0</code> removes the named file, <code>1</code> configures it</td>
+</tr>
 <tr>
 <td><code>delimiter</code></td>
 <td><code>"infer"</code></td>
