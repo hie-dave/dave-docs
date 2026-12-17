@@ -206,6 +206,52 @@
   </li>
                                     
   <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">R and Python</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../r-python/" class="dropdown-item">Overview</a>
+</li>
+            
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">R</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../r-python/r-install/" class="dropdown-item">Installation and Updates</a>
+</li>
+            
+<li>
+    <a href="../r-python/r-outputs/" class="dropdown-item">Reading and Plotting Outputs</a>
+</li>
+            
+<li>
+    <a href="../r-python/r-run/" class="dropdown-item">Running Simulations</a>
+</li>
+    </ul>
+  </li>
+            
+  <li class="dropdown-submenu">
+    <a href="#" class="dropdown-item">Python</a>
+    <ul class="dropdown-menu">
+            
+<li>
+    <a href="../r-python/python-install/" class="dropdown-item">Installation and Updates</a>
+</li>
+            
+<li>
+    <a href="../r-python/python-outputs/" class="dropdown-item">Reading and Plotting Outputs</a>
+</li>
+            
+<li>
+    <a href="../r-python/python-run/" class="dropdown-item">Running Simulations</a>
+</li>
+    </ul>
+  </li>
+    </ul>
+  </li>
+                                    
+  <li class="dropdown-submenu">
     <a href="#" class="dropdown-item">Contributing</a>
     <ul class="dropdown-menu">
             
@@ -324,6 +370,10 @@
               </ul>
             </li>
             <li class="nav-item" data-bs-level="2"><a href="#adding-a-new-page" class="nav-link">Adding a New Page</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#updating-the-r-and-python-examples" class="nav-link">Updating the R and Python examples</a>
               <ul class="nav flex-column">
               </ul>
             </li>
@@ -464,6 +514,19 @@ converting from Word.</p>
 </ol>
 <p>Pages not listed under <code>nav:</code> are still built but will not appear in the
 sidebar navigation.</p>
+<h2 id="updating-the-r-and-python-examples">Updating the R and Python examples</h2>
+<p>Keep DAVE-specific examples here. Link to the relevant
+<a href="https://hol430.github.io/lpjguess-outputs/">lpjguessOutput</a> or
+<a href="https://hie-dave.github.io/lpjg-gui/">lpjguessRunner</a> article for
+package walkthroughs and to the package homepage for installation commands.</p>
+<p>For downloadable scripts in <code>docs/howto/r-python/examples/</code>, use
+<code>pymdownx.snippets</code> to display the same file on the page. For example,
+the R runner page includes <code>--8&lt;-- "run-site.R"</code> inside an R code block.
+Preview it with <code>mkdocs serve</code>. The site build does not execute the scripts.</p>
+<p>When changing an example or checking a new package release, follow the
+<a href="../r-python/#before-running-a-simulation">setup steps</a> and run a copy
+of the script with your local paths and a fresh experiment directory. Check
+the baseline against the direct site run and refresh affected figures.</p>
 <h2 id="committing-and-raising-a-merge-request">Committing and Raising a Merge Request</h2>
 <p>Once you are happy with your changes:</p>
 <ol>
